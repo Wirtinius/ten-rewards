@@ -227,15 +227,17 @@ export async function start(root, makeView, { safe, begin = {}, place = "city", 
     const n = now(i), p = view.spot(i), bad = n.state === "full" || n.state === "empty", tip = i === hint && over === null && chosen === null;
     tag.hidden = false;
     if (view.named && !tip) { tag.hidden = true; return; } // the names are part of the drawing
-    const narrow = stage.clientWidth < 700;
+    const narrow = stage.clientWidth < 700, brief = !!view.named && (bad || narrow); // the racks say themselves what is wrong
     put(tag.children[0], view.named || (narrow && tip) ? "" : day.stations[i].name);
-    put(tag.children[1], tip ? say.hintLine(day, i, t, n) : say.stationLine(n));
-    tag.classList.toggle("hot", bad);
+    put(tag.children[1], brief ? "Press to help" : tip ? say.hintLine(day, i, t, n) : say.stationLine(n));
+    tag.classList.toggle("hot", bad && !brief);
+    tag.classList.toggle("brief", brief);
     tag.classList.toggle("none", n.state === "empty");
-    const W = stage.clientWidth, H = stage.clientHeight, w = tag.offsetWidth, h = tag.offsetHeight, side = !narrow || view.named;
+    const W = stage.clientWidth, H = stage.clientHeight, w = tag.offsetWidth, h = tag.offsetHeight;
     let x = p.x + p.r + 12, y = p.y - h / 2;
-    if (side && x + w > W - 8) x = p.x - p.r - 12 - w;
-    if (!side || x < 8) { x = Math.max(8, Math.min(W - w - 8, p.x - w / 2)); y = p.y + p.r + 14; } // on a phone it hangs under the station
+    if (!narrow && x + w > W - 8) x = p.x - p.r - 12 - w;
+    if (view.tip) [x, y] = view.tip(i, w, h);
+    else if (narrow || x < 8) { x = Math.max(8, Math.min(W - w - 8, p.x - w / 2)); y = p.y + p.r + 14; } // on a phone it hangs under the station
     tag.style.transform = `translate(${x.toFixed(1)}px, ${Math.max(6, Math.min(H - h - 6, y)).toFixed(1)}px)`;
   }
 

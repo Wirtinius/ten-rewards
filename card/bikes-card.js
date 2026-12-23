@@ -605,7 +605,12 @@ function racksView(canvas, names) {
     fit, draw, named: true, line: () => "",
     seen: (i) => !!spots[i],
     hit: (x, y) => rows.find((s) => { const q = spots[s.i]; return x * D > x0 - 12 * D && x * D < x1 + 12 * D && y * D >= q.y - 4 * D && y * D < q.y + rowH - 4 * D; })?.i ?? null,
-    spot(i) { const q = spots[i] ?? { y: 0, bar: 0, docks: 0 }; return { x: Math.min(x0 + q.docks * p, x1 - 150 * D) / D, y: (q.bar + L / 2) / D + (small ? 9 : 0), r: 6 }; },
+    spot(i) { const q = spots[i] ?? { y: 0, bar: 0, docks: 0 }; return { x: Math.min(x0 + q.docks * p, x1 - 150 * D) / D, y: (q.bar + L / 2) / D, r: 6 }; },
+    /** Where a hint of w x h pixels belongs: beside the rack, or on the street under it when the rack is too long. It stays in its own row. */
+    tip(i, w, h) {
+      const q = spots[i], x = (x0 + q.docks * p) / D + 12, right = W / D - 8 - w, low = (q.y + rowH) / D - 4 - h;
+      return x <= right ? [x, Math.min((q.bar + L / 2) / D - h / 2 + (small ? 4 : 0), low)] : [right, low];
+    },
     get stations() { return rows.map((s) => s.i); },
   };
   return view;
