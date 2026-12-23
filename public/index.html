@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten rewards, one rush hour</title>
+<meta name="description" content="A game on real bike trips in Jersey City and Hoboken. Ask ten riders to stop at another station nearby and see how long the stations stay in balance.">
+<link rel="canonical" href="https://bikes.alenserikbayev.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bikes.alenserikbayev.com/">
+<meta property="og:title" content="Ten rewards, one rush hour">
+<meta property="og:description" content="A game on real bike trips in Jersey City and Hoboken. Ask ten riders to stop at another station nearby and see what changes.">
+<meta property="og:image" content="https://bikes.alenserikbayev.com/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Six bike racks by the trains seen from above. Three are full, and riders are on the way to the others.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111c37">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="modulepreload" href="js/page.js">
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/engine.js">
+<link rel="modulepreload" href="js/view-racks.js">
+<link rel="modulepreload" href="js/light.js">
+<link rel="modulepreload" href="js/bike.js">
+<link rel="modulepreload" href="js/words.js">
+<link rel="modulepreload" href="js/places.js">
+<link rel="preload" href="data/network.json" as="fetch" type="application/json" crossorigin>
+<link rel="preload" href="data/wed-morning.json" as="fetch" type="application/json" crossorigin>
+<noscript><style>.stage>canvas,.chain>canvas,.days,.panel,.steps,.tag{display:none!important}.stage .dark,.stage .head>.dark{color:inherit}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#city">Skip the game</a>
+<main>
+
+<section id="game" aria-label="The game at the trains in Hoboken">
+<div class="stage" data-stage>
+  <canvas data-view tabindex="0" role="application" aria-label="Six bike stations by the trains in Hoboken, seen from above. Use the arrow keys to move from station to station and Enter to choose one."></canvas>
+  <noscript><picture><source media="(max-width:700px)" srcset="img/racks-tall.webp"><img class="still" src="img/racks.webp" width="1800" height="1035" alt="Six bike racks by the trains in Hoboken at 8:27, seen from above. Three are full, and riders are on the way to the others."></picture></noscript>
+  <header class="head">
+    <a class="dark" data-paper href="https://alenserikbayev.com">Alen Serikbayev</a>
+    <div class="days dark" data-paper role="group" aria-label="Which day">
+      <button type="button" data-day="wed-morning" aria-pressed="true"><span class="long">Wednesday morning</span><span class="short">Morning</span></button>
+      <button type="button" data-day="wed-evening" aria-pressed="false"><span class="long">Wednesday evening</span><span class="short">Evening</span></button>
+      <button type="button" data-day="sat-afternoon" aria-pressed="false"><span class="long">Saturday afternoon</span><span class="short">Saturday</span></button>
+    </div>
+  </header>
+  <div class="intro dark" data-intro data-paper>
+    <h1>Ten rewards, one rush hour</h1>
+    <p data-lead>On a weekday morning riders fill these six stations by the trains. You can ask ten of them to stop at another station nearby.</p>
+  </div>
+  <div class="tag" data-tag hidden><b></b><span></span></div>
+  <div class="card" data-card role="group" aria-live="polite" hidden></div>
+  <div class="panel" data-panel>
+    <button type="button" data-play>Pause</button>
+    <p class="clock"><output data-clock>7:10</output><span data-date>21 October 2026</span></p>
+    <div class="time"><canvas data-ticks></canvas><input type="range" min="0" max="180" step="1" value="10" data-time aria-label="Time of the day"></div>
+    <p class="said"><b data-left>10 rewards left</b> <span data-count></span></p>
+    <button type="button" data-auto><span class="long">Show the best ten</span><span class="short">Best ten</span></button>
+  </div>
+  <p class="sr" data-said aria-live="polite"></p>
+</div>
+</section>
+
+<section id="city" class="city" aria-labelledby="city-title">
+<div class="wrap top">
+  <div><h2 id="city-title">The whole city</h2>
+  <p data-lead>The map shows 108 stations in Jersey City and Hoboken. In these three hours 773 rides began, 13 stations ran out of docks and 26 out of bikes, each for at least ten minutes in all. Here you have ten more rewards.</p>
+  <p class="small">On this small screen the map leaves out 24 quiet stations in the south.</p></div>
+  <ul class="key" aria-label="How to read the map">
+    <li><svg viewBox="-14 -14 28 28" aria-hidden="true"><path class="free" d="M4.7 5.9L7.8 9.8M1.7 7.3L2.8 12.2M-1.7 7.3L-2.8 12.2M-4.7 5.9L-7.8 9.8M-6.8 3.3L-11.3 5.4M-7.5 0L-12.5 0M-6.8 -3.3L-11.3 -5.4M-4.7 -5.9L-7.8 -9.8M-1.7 -7.3L-2.8 -12.2"/><path class="bike" d="M1.7 -7.3L2.8 -12.2M4.7 -5.9L7.8 -9.8M6.8 -3.3L11.3 -5.4M7.5 0L12.5 0M6.8 3.3L11.3 5.4"/></svg>5 bikes, 9 free docks</li>
+    <li><svg viewBox="-14 -14 28 28" aria-hidden="true"><path class="hot" d="M1.7 -7.3L2.8 -12.2M4.7 -5.9L7.8 -9.8M6.8 -3.3L11.3 -5.4M7.5 0L12.5 0M6.8 3.3L11.3 5.4M4.7 5.9L7.8 9.8M1.7 7.3L2.8 12.2M-1.7 7.3L-2.8 12.2M-4.7 5.9L-7.8 9.8M-6.8 3.3L-11.3 5.4M-7.5 0L-12.5 0M-6.8 -3.3L-11.3 -5.4M-4.7 -5.9L-7.8 -9.8M-1.7 -7.3L-2.8 -12.2"/><circle class="full" r="5"/></svg>No free dock</li>
+    <li><svg viewBox="-14 -14 28 28" aria-hidden="true"><path class="free" d="M1.7 -7.3L2.8 -12.2M4.7 -5.9L7.8 -9.8M6.8 -3.3L11.3 -5.4M7.5 0L12.5 0M6.8 3.3L11.3 5.4M4.7 5.9L7.8 9.8M1.7 7.3L2.8 12.2M-1.7 7.3L-2.8 12.2M-4.7 5.9L-7.8 9.8M-6.8 3.3L-11.3 5.4M-7.5 0L-12.5 0M-6.8 -3.3L-11.3 -5.4M-4.7 -5.9L-7.8 -9.8M-1.7 -7.3L-2.8 -12.2"/><circle class="hot" r="4.2"/></svg>No bike</li>
+  </ul>
+</div>
+<div class="stage" data-stage>
+  <canvas data-view tabindex="0" role="application" aria-label="Map of 108 bike stations. Use the arrow keys to move from station to station and Enter to choose one."></canvas>
+  <noscript><picture><source media="(max-width:700px)" srcset="img/city-tall.webp"><img class="still" src="img/city.webp" width="1800" height="1126" loading="lazy" alt="Map of 108 bike stations at 9:40. 23 of them are full or empty."></picture></noscript>
+  <div class="head">
+    <div class="days dark" data-paper role="group" aria-label="Which day">
+      <button type="button" data-day="wed-morning" aria-pressed="true"><span class="long">Wednesday morning</span><span class="short">Morning</span></button>
+      <button type="button" data-day="wed-evening" aria-pressed="false"><span class="long">Wednesday evening</span><span class="short">Evening</span></button>
+      <button type="button" data-day="sat-afternoon" aria-pressed="false"><span class="long">Saturday afternoon</span><span class="short">Saturday</span></button>
+    </div>
+  </div>
+  <div class="tag" data-tag hidden><b></b><span></span></div>
+  <div class="card" data-card role="group" aria-live="polite" hidden></div>
+  <div class="panel" data-panel>
+    <button type="button" data-play>Pause</button>
+    <p class="clock"><output data-clock>7:00</output><span data-date>21 October 2026</span></p>
+    <div class="time"><canvas data-ticks></canvas><input type="range" min="0" max="180" step="1" value="0" data-time aria-label="Time of the day"></div>
+    <p class="said"><b data-left>10 rewards left</b> <span data-count></span></p>
+    <button type="button" data-auto><span class="long">Show the best ten</span><span class="short">Best ten</span></button>
+  </div>
+  <p class="sr" data-said aria-live="polite"></p>
+</div>
+</section>
+
+<section id="why" class="part wrap" aria-labelledby="why-title">
+  <h2 id="why-title">Why the docks by the trains fill up</h2>
+  <p>The games show single days. This picture puts all 22 weekday mornings of October 2026 together, 15,905 rides between 7:00 and 10:00. Of 100 rides 18 begin by the trains, but 59 end there. Imagine a city with 100 bikes in which every bike makes one ride after another.</p>
+  <figure class="chain" data-chain>
+    <div class="steps"><button type="button" class="main" data-next>Next ride</button><button type="button" data-again disabled>Start again</button><p data-words aria-live="polite">Where the rides begin: 18 by the trains, 40 in Hoboken and 42 in Jersey City.</p></div>
+    <canvas data-view role="img" aria-label="Three bike racks with 100 bikes and arrows between them. Of 100 rides from Jersey City 75 end by the trains, 21 stay and 4 end in Hoboken. Of 100 rides from Hoboken 57 end by the trains, 39 stay and 4 end in Jersey City. Of 100 rides from the trains 30 stay there, 36 end in Hoboken and 34 in Jersey City."></canvas>
+    <noscript><picture><source media="(max-width:700px)" srcset="img/chain-tall.webp"><img src="img/chain.webp" width="1475" height="476" loading="lazy" alt="After one ride 59 of the 100 bikes are by the trains, but there are docks for only 48. 24 are in the rest of Hoboken and 17 in the rest of Jersey City."></picture></noscript>
+    <figcaption>The arrows show how many of 100 rides go that way. “By the trains” means 21 stations at most 400 metres from Hoboken Terminal, Grove Street, Exchange Place, Newport or Journal Square.</figcaption>
+  </figure>
+  <div class="two">
+    <p>Where a bike goes next depends only on the place where it stands now, not on how it came there. This is called a Markov chain, and the table of these nine numbers is all it needs. Press the button a few times: after five rides the numbers hardly change, and it does not matter where the bikes stood at first.</p>
+    <p>It is a thought experiment, not a forecast. On the morning of 21 October there were fewer rides than bikes, 773 and 922, and at two stations staff take bikes away by hand. But the direction is real: on each of the 22 mornings more bikes came to the trains than left them.</p>
+  </div>
+</section>
+
+<section id="real" class="part wrap" aria-labelledby="real-title">
+  <h2 id="real-title">What is real and what is a game</h2>
+  <div class="truth">
+    <div><h3>Real</h3><dl>
+      <dt>The rides</dt><dd>Every ride between these stations, with the place and the time where it began and ended. The way in between is not in the data, so on the map all bikes go straight.</dd>
+      <dt>The bikes in the docks</dt><dd>Counted from the rides, and corrected with the reports of the stations where staff brought or took bikes. The result is the same as in the reports in 94 of 100 minutes, and at most one bike away in more than 99.</dd>
+      <dt>The light</dt><dd>The ground gets light and dark with the sun of that day. On 21 October it rose at about 7:14.</dd>
+    </dl></div>
+    <div><h3>A game</h3><dl>
+      <dt>The rewards</dt><dd>Nobody offered them on these days. Here every rider says yes, and everybody else rides as they really did.</dd>
+      <dt>The score</dt><dd>The minutes in which a station was full or empty in real life and is not with your rewards. One dock can count for a long time, because it stays free until the station would have had a free dock anyway. This is a simple rule for a game, not a forecast.</dd>
+      <dt>The best ten</dt><dd>A computer tried hundreds of rewards and knew the whole day in advance. In the morning nobody knows it, and there may be better tens.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<section id="app" class="part wrap phone" aria-labelledby="app-title">
+  <div><h2 id="app-title">The same idea in a phone</h2>
+  <p>Reward Rides is a student prototype for iPhone, made with SwiftUI and Apple Maps. It works out the rewards on the phone from the trips of past weeks and offers one to a rider on the way. It is not in the App Store.</p>
+  <p>The project grows out of a research paper I am working on. Its results will come here later.</p></div>
+  <img src="img/app.webp" width="603" height="1311" loading="lazy" decoding="async" alt="The app on an iPhone: a map with a rider on the way to a station that fills up this morning, and an offer to dock at another station 319 metres away for reward points.">
+</section>
+
+</main>
+<footer class="wrap foot">
+  <p><a href="https://alenserikbayev.com">Alen Serikbayev</a></p>
+  <p>Rides: the public trip files of the local bike share, October 2026. This site is not connected with the bike share. Stations: Bike-share data by CityBikes contributors and available from <a href="https://data.citybik.es">https://data.citybik.es</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
+</footer>
+<script type="module" src="js/page.js"></script>
+</body>
+</html>

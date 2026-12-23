@@ -1,0 +1,9 @@
+// The folder public/ as it is, served by Cloudflare. Nothing to build.
+{
+  "name": "bikes",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "bikes.alenserikbayev.com", "custom_domain": true }]
+}

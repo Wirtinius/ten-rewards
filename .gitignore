@@ -1,0 +1,8 @@
+.DS_Store
+.wrangler/
+node_modules/
+__pycache__/
+.venv/
+# the raw files belong to their sources
+*.csv
+*.parquet

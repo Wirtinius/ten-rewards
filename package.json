@@ -1,0 +1,16 @@
+{
+  "name": "bikes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ten rewards, one rush hour: a game on real bike trips",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 5193 --directory public",
+    "test": "node --test tests/*.test.js",
+    "best": "node tools/best_ten.mjs",
+    "card": "node tools/build_card.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
