@@ -59,7 +59,7 @@ later(section("city"), async () => {
   };
   start(section("city"), map, {
     lead: cityLine,
-    day: window.game?.name, // the day that is on the first screen now
+    day: window.game?.name ?? linked.day, // the day that is on the first screen now
     safe(stage, $) {
       const w = stage.clientWidth, bottom = $("panel").offsetTop - 8;
       if (w > 700) return { x: 14, y: 58, w: w - 28, h: bottom - 58, wide: true, crop: false, name: 0.42 };
