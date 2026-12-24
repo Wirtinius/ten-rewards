@@ -1,5 +1,7 @@
 # Ten rewards, one rush hour
 
+**Play it: [bikes.alenserikbayev.com](https://bikes.alenserikbayev.com)**
+
 ![Six bike racks by the trains in Hoboken at 8:27, three of them full](public/img/preview.jpg)
 
 On a weekday morning people in Jersey City and Hoboken ride shared bikes to the trains. The docks there fill
@@ -21,7 +23,8 @@ npm test        # Node 20 or newer, tested with 26
 
 A link can open one minute of one day: `/?day=wed-evening&t=95` is Wednesday evening, 95 minutes after the start.
 
-The first load is 16 files, 154 kB, or 67 kB compressed with Brotli. The page was checked in Chromium at ten sizes
+The first load is 16 files and 155 kB, or 91 kB as they travel over the network. On 24 December 2026 the game began
+0.7 seconds after I opened the address on my Mac with an empty cache. The page was checked in Chromium at ten sizes
 from 350 x 600 to 1920 x 1080 and in WebKit, the engine of Safari, at two. Both games were played with a mouse,
 a finger and the keyboard. On my Mac Chromium draws 120 frames a second, also with the processor slowed down four
 times. Firefox has not been tried. Without JavaScript the page shows still pictures instead of the games.
