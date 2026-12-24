@@ -81,6 +81,10 @@ How long does one bike matter? Until the station is full or empty in real life t
 helps there, it counts until the station would have recovered anyway. If not, it ends there: a full station
 cannot take one more bike.
 
+Asking what one more bike would change at one station is a known idea.
+[Raviv and Kolka (2013)](https://doi.org/10.1080/0740817X.2013.770186) answer it with probabilities for a day to
+come, the game answers it for a day that is over.
+
 | Station minutes, full or empty | Wednesday morning | Wednesday evening | Saturday afternoon |
 |---|---|---|---|
 | In real life, 108 stations | 2,450 | 1,447 | 1,734 |
